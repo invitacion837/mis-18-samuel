@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E1226">
+  <title>Mis 18 años · Samuel Tacuchi Serrano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --night: #0E1226;
+      --blue: #171C3A;
+      --gold: #CFAE62;
+      --lightgold: #F0DC9F;
+      --ivory: #F7F2E6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--ivory);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    button { font-family: "Montserrat", sans-serif; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--lightgold); outline-offset: 5px; }
+    button:active { transform: scale(0.97); }
+
+    .section {
+      position: relative;
+      min-height: 100svh;
+      padding: 88px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .section.alt { background: var(--blue); }
+    .section-inner {
+      width: min(100%, 760px);
+      margin: auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--lightgold);
+      font-weight: 500;
+    }
+    .script {
+      font-family: "Pinyon Script", cursive;
+      font-weight: 400;
+      color: var(--lightgold);
+      line-height: 1.05;
+    }
+    h1, h2, p { margin-top: 0; }
+    h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: var(--gold);
+      margin: 20px auto;
+    }
+    .ornament:before, .ornament:after {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament:after { transform: rotate(180deg); }
+    .ornament svg {
+      width: 23px;
+      height: 23px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1;
+    }
+
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: rgba(207, 174, 98, 0.55);
+      pointer-events: none;
+    }
+    .corner.tl { top: 24px; left: 24px; border-top: 1px solid; border-left: 1px solid; }
+    .corner.br { bottom: 24px; right: 24px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    .button {
+      min-height: 54px;
+      border: 1px solid var(--gold);
+      padding: 15px 27px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+      background: transparent;
+      color: var(--lightgold);
+    }
+    .button:hover {
+      box-shadow: 0 8px 28px rgba(207, 174, 98, 0.18);
+      transform: translateY(-2px);
+    }
+    .button.gold {
+      background: var(--gold);
+      color: var(--night);
+    }
+    .button.gold:hover { background: var(--lightgold); }
+    .button.navy {
+      background: var(--night);
+      color: var(--lightgold);
+    }
+    .button.navy:hover { background: #263052; }
+
+    .dots {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 10px 6px;
+      background: rgba(14, 18, 38, 0.5);
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+    }
+    .dots a {
+      display: block;
+      width: 15px;
+      height: 15px;
+      border: 1px solid rgba(240, 220, 159, 0.7);
+      border-radius: 50%;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .dots a:after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--lightgold);
+      transform: scale(0);
+      transition: transform 0.25s;
+    }
+    .dots a.active:after, .dots a:hover:after { transform: scale(1); }
+    .dots a[hidden] { display: none; }
+
+    /* WELCOME */
+    #welcome {
+      background: radial-gradient(circle at 50% 47%, #242943 0%, var(--night) 65%);
+    }
+    .welcome-copy {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(25px, 5vw, 36px);
+      line-height: 1.25;
+      max-width: 400px;
+      margin: 0 auto 28px;
+    }
+    .envelope-wrap {
+      width: min(100%, 390px);
+      margin: 0 auto 28px;
+      perspective: 900px;
+      padding-top: 20px;
+      cursor: pointer;
+    }
+    .envelope {
+      position: relative;
+      height: 218px;
+      background: var(--ivory);
+      border: 1px solid var(--gold);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.3);
+      overflow: visible;
+      transition: box-shadow 0.35s, transform 0.35s;
+    }
+    .envelope-wrap:hover .envelope {
+      box-shadow: 0 28px 55px rgba(207, 174, 98, 0.25);
+      transform: translateY(-4px);
+    }
+    .envelope:before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(207, 174, 98, 0.6);
+      pointer-events: none;
+    }
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+      background: #e7dfd0;
+      border-bottom: 1px solid var(--gold);
+    }
+    .envelope-left {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 57%, 0 100%);
+      background: #f1e9db;
+    }
+    .envelope-right {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 0, 50% 57%, 100% 100%);
+      background: #eee4d4;
+    }
+    .flap {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 145px;
+      background: var(--blue);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.3));
+    }
+    .seal {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5e3ab, var(--gold) 62%, #ac843e);
+      border: 3px double #9a7839;
+      display: grid;
+      place-items: center;
+      color: var(--night);
+      font-family: "Pinyon Script", cursive;
+      font-size: 38px;
+      box-shadow: 0 4px 12px #0004;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .envelope.open .flap {
+      transform: rotateX(175deg);
+      z-index: 0;
+    }
+    .envelope.open .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+    }
+    .envelope-label {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+    }
+    .envelope.open .envelope-label { opacity: 0; }
+    .tap-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240, 220, 159, 0.7);
+      font-weight: 500;
+      transition: opacity 0.4s;
+    }
+    .envelope-wrap.opened .tap-hint { opacity: 0; }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 4px 12px #0004, 0 0 0 0 rgba(207, 174, 98, 0.4); }
+      50% { box-shadow: 0 4px 12px #0004, 0 0 0 12px rgba(207, 174, 98, 0); }
+    }
+    .envelope:not(.open) .seal {
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    /* COVER */
+    #cover {
+      background: radial-gradient(circle at 50% 28%, #252b47 0%, var(--night) 65%);
+    }
+    #cover:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #cfae62 1px, transparent 1.5px);
+      background-size: 92px 119px;
+      opacity: 0.16;
+      mask-image: linear-gradient(transparent, black 20%, black 75%, transparent);
+    }
+    .portrait-frame {
+      width: min(68vw, 310px);
+      height: min(90vw, 405px);
+      margin: 0 auto 32px;
+      padding: 7px;
+      border: 1px solid var(--gold);
+      border-radius: 50% 50% 3px 3px / 35% 35% 3px 3px;
+      box-shadow: 0 0 0 8px rgba(207, 174, 98, 0.06);
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 23%;
+      border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+      display: block;
+      filter: saturate(0.76);
+    }
+    #cover h1 {
+      font-size: clamp(75px, 14vw, 142px);
+      margin: 0;
+      line-height: 0.82;
+    }
+    .surname {
+      font-size: clamp(47px, 9vw, 88px);
+      margin: 0 0 22px;
+    }
+    .age {
+      font-size: 13px;
+      letter-spacing: 0.5em;
+      margin: 0;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .ivory-card {
+      background: var(--ivory);
+      color: var(--night);
+      border: 1px solid var(--gold);
+      padding: 11px;
+      box-shadow: 0 20px 55px #0003;
+    }
+    .card-inset {
+      border: 1px solid var(--gold);
+      padding: clamp(30px, 8vw, 78px) clamp(22px, 7vw, 65px);
+    }
+    .message-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(29px, 5.5vw, 49px);
+      line-height: 1.32;
+      margin: 0;
+    }
+
+    .date-display {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(35px, 7vw, 70px);
+      letter-spacing: 0.08em;
+      color: var(--lightgold);
+      margin: 20px 0 33px;
+      white-space: nowrap;
+    }
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .count-box {
+      border: 1px solid rgba(207, 174, 98, 0.8);
+      background: linear-gradient(150deg, #dfc17e, #b99147);
+      color: var(--night);
+      padding: 17px 3px 14px;
+      min-width: 0;
+      border-radius: 2px;
+    }
+    .count-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 7vw, 62px);
+      font-weight: 600;
+      line-height: 1;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    .count-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      display: block;
+      margin-top: 9px;
+    }
+    #count-message {
+      min-height: 25px;
+      margin: 25px 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      color: var(--lightgold);
+    }
+
+    .details-card {
+      max-width: 600px;
+      margin: 25px auto 0;
+      text-align: left;
+    }
+    .details-card .card-inset {
+      padding: 27px clamp(20px, 5vw, 52px);
+    }
+    .detail-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 19px 0;
+    }
+    .detail-row + .detail-row {
+      border-top: 1px solid rgba(207, 174, 98, 0.42);
+    }
+    .detail-row svg {
+      flex: none;
+      color: #ac843e;
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.4;
+      margin-top: 2px;
+    }
+    .detail-row p {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(23px, 4vw, 29px);
+      line-height: 1.18;
+    }
+    .detail-row p + p { margin-top: 5px; }
+    .details-action { text-align: center; margin-top: 24px; }
+
+    .formal {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(51px, 11vw, 91px);
+      font-weight: 400;
+      color: var(--lightgold);
+      margin: 7px 0 15px;
+    }
+    .attire-art {
+      display: flex;
+      justify-content: center;
+      gap: 45px;
+      margin: 10px auto 22px;
+      color: var(--gold);
+    }
+    .attire-art svg {
+      height: 100px;
+      width: 77px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .body-copy {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(24px, 4.5vw, 33px);
+      line-height: 1.35;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .crown {
+      width: 49px;
+      height: 49px;
+      stroke: var(--gold);
+      stroke-width: 1.3;
+      fill: none;
+      margin-bottom: 10px;
+    }
+    .confirm-copy {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(24px, 4.5vw, 34px);
+      line-height: 1.35;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+
+    #closing .closing-border {
+      border: 1px solid rgba(207, 174, 98, 0.75);
+      padding: 65px 20px;
+      position: relative;
+    }
+    #closing .closing-border:before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(207, 174, 98, 0.35);
+      pointer-events: none;
+    }
+    .closing-line {
+      font-size: clamp(46px, 9vw, 84px);
+      max-width: 650px;
+      margin: 0 auto 35px;
+    }
+    .closing-thanks {
+      font-size: clamp(51px, 10vw, 95px);
+      margin: 0;
+    }
+
+    .back-top {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 20;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(14, 18, 38, 0.9);
+      color: var(--lightgold);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-3px); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(5, 7, 18, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      width: min(100%, 420px);
+      background: var(--ivory);
+      color: var(--night);
+      border: 1px solid var(--gold);
+      box-shadow: 0 30px 70px #0008;
+      padding: 10px;
+      text-align: center;
+    }
+    .modal-inner {
+      border: 1px solid var(--gold);
+      padding: 40px 26px;
+    }
+    .modal-inner h2 { font-size: 53px; color: #9a7839; }
+    .modal-inner p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .modal-close { margin-top: 12px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    #welcome.hidden-section { display: none !important; }
+
+    .gold-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .gold-dust span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: floatDust 12s linear infinite;
+    }
+    @keyframes floatDust {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 85px 28px 75px; }
+      .dots { right: 5px; gap: 10px; }
+      .dots a { width: 13px; height: 13px; }
+      .count-grid { gap: 5px; }
+      .count-box { padding: 15px 1px; }
+      .count-label { font-size: 8px; letter-spacing: 0.06em; }
+      .portrait-frame {
+        width: min(65vw, 270px);
+        height: min(85vw, 350px);
+      }
+      .envelope-wrap { width: min(100%, 320px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .envelope:not(.open) .seal { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="dots canva-menu" aria-label="Navegación de secciones">
+    <a href="#welcome" id="dot-welcome" aria-label="Bienvenida" title="Bienvenida"></a>
+    <a href="#cover" aria-label="Portada" title="Portada"></a>
+    <a href="#message" aria-label="Mensaje" title="Mensaje"></a>
+    <a href="#countdown" aria-label="Cuenta regresiva" title="Cuenta regresiva"></a>
+    <a href="#details" aria-label="Fecha y lugar" title="Fecha y lugar"></a>
+    <a href="#dresscode" aria-label="Código de vestimenta" title="Código de vestimenta"></a>
+    <a href="#confirmation" aria-label="Confirmación" title="Confirmación"></a>
+    <a href="#closing" aria-label="Cierre" title="Cierre"></a>
+  </nav>
+
+  <main>
+    <section id="welcome" class="section canva-section" aria-labelledby="welcome-heading">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+      <div class="gold-dust" aria-hidden="true" id="dust-welcome"></div>
+      <div class="section-inner">
+        <div class="eyebrow welcome-label canva-text">Una invitación especial</div>
+
+        <div class="envelope-wrap reveal" id="envelope-wrap" role="button" tabindex="0" aria-label="Abrir invitación">
+          <div id="envelope" class="envelope" aria-hidden="true">
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
+            <div class="envelope-bottom"></div>
+            <div class="flap"></div>
+            <div class="seal">S</div>
+            <div class="envelope-label">Abrir invitación</div>
+          </div>
+          <p class="tap-hint">Toca el sobre para abrir</p>
+        </div>
+
+        <h2 id="welcome-heading" class="welcome-copy reveal canva-text">
+          Querido invitado, hay una fecha que quiero compartir contigo.
+        </h2>
+      </div>
+    </section>
+
+    <section id="cover" class="section canva-section" aria-labelledby="cover-heading">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+      <div class="section-inner reveal">
+        <div class="eyebrow canva-text" style="margin-bottom:25px">14 de diciembre de 2026</div>
+        <div class="portrait-frame">
+          <img id="samuel-portrait" class="canva-image"
+               src="https://images.pexels.com/photos/24286055/pexels-photo-24286055.jpeg"
+               alt="Retrato de Samuel Tacuchi Serrano"
+               loading="lazy">
+        </div>
+        <h1 id="cover-heading" class="script canva-text">Samuel</h1>
+        <p class="script surname canva-text">Tacuchi Serrano</p>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9ZM9 24c-2-2-4-2-6-1m16 1c2-2 4-2 6-1" />
+          </svg>
+        </div>
+        <p class="age canva-text">MIS 18 AÑOS</p>
+      </div>
+    </section>
+
+    <section id="message" class="section canva-section" aria-label="Mensaje de invitación">
+      <div class="section-inner reveal">
+        <div class="ivory-card canva-card">
+          <div class="card-inset">
+            <div class="ornament" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
+              </svg>
+            </div>
+            <p class="message-text canva-text">
+              Entre risas, sueños y esperanza florece una nueva etapa.
+              Cumplo 18 años y sería un honor que me acompañaras en este momento tan especial.
+            </p>
+            <div class="ornament" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countdown" class="section alt canva-section" aria-labelledby="countdown-heading">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+      <div class="section-inner reveal">
+        <div class="eyebrow canva-text">La espera comienza</div>
+        <h2 id="countdown-heading" class="script canva-text">Cada día más cerca</h2>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 3v22M3 14h22M6 6l16 16M22 6 6 22" />
+          </svg>
+        </div>
+        <p class="date-display canva-text">14 · 12 · 2026</p>
+        <div id="count-grid" class="count-grid" role="timer" aria-label="Tiempo restante para el evento">
+          <div class="count-box canva-card">
+            <span id="days" class="count-num">00</span>
+            <span class="count-label">DÍAS</span>
+          </div>
+          <div class="count-box canva-card">
+            <span id="hours" class="count-num">00</span>
+            <span class="count-label">HORAS</span>
+          </div>
+          <div class="count-box canva-card">
+            <span id="minutes" class="count-num">00</span>
+            <span class="count-label">MIN</span>
+          </div>
+          <div class="count-box canva-card">
+            <span id="seconds" class="count-num">00</span>
+            <span class="count-label">SEG</span>
+          </div>
+        </div>
+        <p id="count-message" class="canva-text" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="details" class="section canva-section" aria-labelledby="details-heading">
+      <div class="section-inner">
+        <div class="eyebrow reveal canva-text">Los detalles</div>
+        <h2 id="details-heading" class="script reveal canva-text">¿Cuándo y dónde?</h2>
+        <div class="ivory-card details-card reveal canva-card">
+          <div class="card-inset">
+            <div class="detail-row">
+              <i data-lucide="calendar-days" aria-hidden="true"></i>
+              <p class="canva-text">Lunes 14 de diciembre de 2026</p>
+            </div>
+            <div class="detail-row">
+              <i data-lucide="clock-3" aria-hidden="true"></i>
+              <p class="canva-text">[Hora del evento]</p>
+            </div>
+            <div class="detail-row">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <div>
+                <p class="canva-text">[Nombre del local]</p>
+                <p class="canva-text">[Dirección, distrito, Lima]</p>
+              </div>
+            </div>
+            <div class="details-action">
+              <button id="location-button" class="button navy canva-button" type="button">
+                <i data-lucide="map" aria-hidden="true"></i> Ver ubicación
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dresscode" class="section alt canva-section" aria-labelledby="dresscode-heading">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+      <div class="section-inner reveal">
+        <div class="eyebrow canva-text">Para esta noche especial</div>
+        <h2 id="dresscode-heading" class="script canva-text">Código de vestimenta</h2>
+        <p class="formal canva-text">Formal</p>
+        <div class="attire-art" aria-hidden="true">
+          <svg viewBox="0 0 78 105">
+            <path d="m26 9-15 8-7 24 11 5 4-15v67h40V31l4 15 11-5-7-24-15-8-13 18L26 9Z" />
+            <path d="m26 9 13 18L52 9M39 27v71M31 19l8 8-8 17 8 9 8-9-8-17 8-8M19 75h40" />
+          </svg>
+          <svg viewBox="0 0 78 105">
+            <path d="M28 8c2 9 5 15 11 15S48 17 50 8l14 8 10 23-12 5-8-15-3 24 20 45H7l20-45-3-24-8 15-12-5 10-23 14-8Z" />
+            <path d="M27 53h24M26 8c2-5 5-6 13-6s11 1 13 6" />
+          </svg>
+        </div>
+        <p class="body-copy canva-text">
+          Una noche elegante merece trajes y vestidos.
+          Los tonos azul noche, negro, beige y dorado combinan con la decoración.
+        </p>
+      </div>
+    </section>
+
+    <section id="confirmation" class="section canva-section" aria-labelledby="confirmation-heading">
+      <div class="section-inner reveal">
+        <svg class="crown" viewBox="0 0 52 52" aria-hidden="true">
+          <path d="M6 16 15 25 26 10 37 25 46 16 42 39H10L6 16ZM10 43h32M6 16a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm20-6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm20 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+        </svg>
+        <div class="eyebrow canva-text">Tu presencia es un regalo</div>
+        <h2 id="confirmation-heading" class="script canva-text">Confirma tu asistencia</h2>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 3v22M3 14h22M6 6l16 16M22 6 6 22" />
+          </svg>
+        </div>
+        <p class="confirm-copy canva-text">
+          Quiero compartir este momento contigo.
+          Por favor, confirma antes del [fecha límite].
+        </p>
+        <button id="whatsapp-button" class="button gold canva-button" type="button">
+          <i data-lucide="message-circle" aria-hidden="true"></i> Confirmar por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <section id="closing" class="section canva-section" aria-label="Despedida">
+      <div class="section-inner reveal closing-border">
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
+          </svg>
+        </div>
+        <p class="script closing-line canva-text">
+          Uno de los mejores momentos de la vida debe compartirse
+        </p>
+        <p class="script closing-thanks canva-text">¡Gracias por acompañarme!</p>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="back-top" class="back-top canva-button" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div id="notice-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message" aria-hidden="true">
+    <div class="modal-box canva-panel">
+      <div class="modal-inner">
+        <h2 id="modal-title" class="script canva-text">Próximamente</h2>
+        <p id="modal-message" class="canva-text"></p>
+        <button id="modal-close" class="button navy modal-close canva-button" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIGURACIÓN ======
+    // Pega aquí el enlace completo de Google Maps del local (ejemplo: https://maps.app.goo.gl/xxxx o https://www.google.com/maps/...)
+    const GOOGLE_MAPS_URL = "";
+
+    // Número de WhatsApp con código de país (solo dígitos). Perú = 51 + 915957312
+    const WHATSAPP_NUMBER = "51915957312";
+
+    // Texto que se envía automáticamente al confirmar
+    const WHATSAPP_MESSAGE = "¡Hola! ✨ Confirmo mi asistencia a los 18 años de Samuel Tacuchi Serrano el 14 de diciembre de 2026. ¡Nos vemos! 🎉";
+
+    // ====== LÓGICA ======
+    const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scrollOptions = () => ({ behavior: motionReduced.matches ? "instant" : "smooth" });
+
+    const modal = document.getElementById("notice-modal");
+    const modalMessage = document.getElementById("modal-message");
+    const closeModalButton = document.getElementById("modal-close");
+    let modalTrigger = null;
+
+    function showNotice(message, trigger) {
+      modalTrigger = trigger;
+      modalMessage.textContent = message;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      closeModalButton.focus();
+    }
+    function closeNotice() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+      if (modalTrigger) modalTrigger.focus();
+    }
+    closeModalButton.addEventListener("click", closeNotice);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeNotice();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("show")) closeNotice();
+      if (event.key === "Tab" && modal.classList.contains("show")) {
+        event.preventDefault();
+        closeModalButton.focus();
+      }
+    });
+
+    // Abrir sobre (sin botón extra)
+    const envelopeWrap = document.getElementById("envelope-wrap");
+    const envelope = document.getElementById("envelope");
+    let invitationOpened = false;
+
+    function openInvitation() {
+      if (invitationOpened) return;
+      invitationOpened = true;
+
+      envelope.classList.add("open");
+      envelopeWrap.classList.add("opened");
+      envelopeWrap.setAttribute("aria-label", "Invitación abierta");
+      envelopeWrap.style.cursor = "default";
+
+      const delay = motionReduced.matches ? 0 : 780;
+
+      window.setTimeout(() => {
+        document.getElementById("cover").scrollIntoView(scrollOptions());
+
+        // Ocultar definitivamente la sección de bienvenida
+        window.setTimeout(() => {
+          const welcome = document.getElementById("welcome");
+          welcome.classList.add("hidden-section");
+
+          const dotWelcome = document.getElementById("dot-welcome");
+          if (dotWelcome) {
+            dotWelcome.hidden = true;
+            dotWelcome.setAttribute("aria-hidden", "true");
+          }
+        }, motionReduced.matches ? 50 : 400);
+      }, delay);
+    }
+
+    envelopeWrap.addEventListener("click", openInvitation);
+    envelopeWrap.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+
+    // Ubicación
+    document.getElementById("location-button").addEventListener("click", event => {
+      if (GOOGLE_MAPS_URL && /^https:\/\/(www\.)?(google\.[^/]+\/maps|maps\.app\.goo\.gl)\//i.test(GOOGLE_MAPS_URL)) {
+        window.open(GOOGLE_MAPS_URL, "_blank", "noopener,noreferrer");
+      } else {
+        showNotice("Aún falta el enlace de Google Maps del local. Cuando lo tengas, pégalo en la configuración del código (GOOGLE_MAPS_URL).", event.currentTarget);
+      }
+    });
+
+    // WhatsApp
+    document.getElementById("whatsapp-button").addEventListener("click", event => {
+      if (/^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        showNotice("El número de WhatsApp no es válido.", event.currentTarget);
+      }
+    });
+
+    // Volver arriba
+    document.getElementById("back-top").addEventListener("click", () => {
+      const target = document.getElementById("welcome").classList.contains("hidden-section")
+        ? document.getElementById("cover")
+        : document.getElementById("welcome");
+      target.scrollIntoView(scrollOptions());
+    });
+
+    // Cuenta regresiva
+    const targetDate = new Date("2026-12-14T00:00:00-05:00").getTime();
+    function updateCountdown() {
+      let difference = targetDate - Date.now();
+      if (difference <= 0) {
+        difference = 0;
+        document.getElementById("count-message").textContent = "El gran día ha llegado";
+      }
+      const days = Math.floor(difference / 86400000);
+      const hours = Math.floor(difference / 3600000) % 24;
+      const minutes = Math.floor(difference / 60000) % 60;
+      const seconds = Math.floor(difference / 1000) % 60;
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Observadores
+    const reveals = document.querySelectorAll(".reveal");
+    const sections = document.querySelectorAll("main > section");
+    const dots = document.querySelectorAll(".dots a");
+    const backTop = document.getElementById("back-top");
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.13 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          dots.forEach(dot => {
+            if (dot.hidden) return;
+            const active = dot.getAttribute("href") === "#" + entry.target.id;
+            dot.classList.toggle("active", active);
+            if (active) dot.setAttribute("aria-current", "location");
+            else dot.removeAttribute("aria-current");
+          });
+          const isFirstVisible = entry.target.id === "welcome" ||
+            (entry.target.id === "cover" && document.getElementById("welcome").classList.contains("hidden-section"));
+          backTop.classList.toggle("visible", !isFirstVisible);
+        }
+      });
+    }, { rootMargin: "-38% 0px -38% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // Partículas doradas
+    function createDust(container, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.style.left = Math.random() * 100 + "%";
+        span.style.animationDelay = Math.random() * 12 + "s";
+        span.style.animationDuration = (10 + Math.random() * 8) + "s";
+        span.style.width = span.style.height = (2 + Math.random() * 3) + "px";
+        container.appendChild(span);
+      }
+    }
+    const dustEl = document.getElementById("dust-welcome");
+    if (dustEl && !motionReduced.matches) createDust(dustEl);
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
