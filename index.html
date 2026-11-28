@@ -27,6 +27,10 @@
       font-weight: 300;
       overflow-x: hidden;
     }
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
     button { font-family: "Montserrat", sans-serif; cursor: pointer; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--lightgold); outline-offset: 5px; }
     button:active { transform: scale(0.97); }
@@ -145,6 +149,11 @@
       background: rgba(14, 18, 38, 0.5);
       border-radius: 30px;
       backdrop-filter: blur(8px);
+      transition: opacity 0.4s;
+    }
+    body.envelope-stage .dots {
+      opacity: 0;
+      pointer-events: none;
     }
     .dots a {
       display: block;
@@ -620,7 +629,12 @@
     }
   </style>
 </head>
-<body>
+<body class="envelope-stage locked">
+  <audio id="bgm" loop preload="auto">
+    <source src="corito.flac" type="audio/flac">
+    <source src="corito.mp3" type="audio/mpeg">
+  </audio>
+
   <nav class="dots canva-menu" aria-label="Navegación de secciones">
     <a href="#welcome" id="dot-welcome" aria-label="Bienvenida" title="Bienvenida"></a>
     <a href="#cover" aria-label="Portada" title="Portada"></a>
@@ -850,16 +864,17 @@
 
   <script>
     // ====== CONFIGURACIÓN ======
-    // Pega aquí el enlace completo de Google Maps del local (ejemplo: https://maps.app.goo.gl/xxxx o https://www.google.com/maps/...)
     const GOOGLE_MAPS_URL = "";
-
-    // Número de WhatsApp con código de país (solo dígitos). Perú = 51 + 915957312
     const WHATSAPP_NUMBER = "51915957312";
-
-    // Texto que se envía automáticamente al confirmar
-    const WHATSAPP_MESSAGE = "¡Hola! ✨ Confirmo mi asistencia a los 18 años de Samuel Tacuchi Serrano el 14 de diciembre de 2026. ¡Nos vemos! 🎉";
+    const WHATSAPP_MESSAGE = "\uD83C\uDF89 \u00A1Hola! Confirmo mi asistencia al quincea\u00F1ero \uD83D\uDE4C\uD83C\uDF82\n\u00A1List@ para celebrar a lo grande! \uD83D\uDC83\uD83D\uDD7A\uD83D\uDD25";
 
     // ====== LÓGICA ======
+    // Forzar inicio limpio al cargar/refrescar
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scrollOptions = () => ({ behavior: motionReduced.matches ? "instant" : "smooth" });
 
@@ -892,14 +907,30 @@
       }
     });
 
-    // Abrir sobre (sin botón extra)
+    // Abrir sobre y reproducir música
     const envelopeWrap = document.getElementById("envelope-wrap");
     const envelope = document.getElementById("envelope");
+    const bgm = document.getElementById("bgm");
     let invitationOpened = false;
 
     function openInvitation() {
       if (invitationOpened) return;
       invitationOpened = true;
+
+      // Reproducir música al abrir la carta
+      if (bgm) {
+        bgm.volume = 0.6;
+        const playPromise = bgm.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            document.body.addEventListener("click", () => bgm.play(), { once: true });
+          });
+        }
+      }
+
+      // Mostrar navegación y habilitar el scroll
+      document.body.classList.remove("envelope-stage");
+      document.body.classList.remove("locked");
 
       envelope.classList.add("open");
       envelopeWrap.classList.add("opened");
@@ -909,19 +940,21 @@
       const delay = motionReduced.matches ? 0 : 780;
 
       window.setTimeout(() => {
-        document.getElementById("cover").scrollIntoView(scrollOptions());
+        // 1) Ocultar la bienvenida PRIMERO
+        const welcome = document.getElementById("welcome");
+        welcome.classList.add("hidden-section");
 
-        // Ocultar definitivamente la sección de bienvenida
-        window.setTimeout(() => {
-          const welcome = document.getElementById("welcome");
-          welcome.classList.add("hidden-section");
+        const dotWelcome = document.getElementById("dot-welcome");
+        if (dotWelcome) {
+          dotWelcome.hidden = true;
+          dotWelcome.setAttribute("aria-hidden", "true");
+        }
 
-          const dotWelcome = document.getElementById("dot-welcome");
-          if (dotWelcome) {
-            dotWelcome.hidden = true;
-            dotWelcome.setAttribute("aria-hidden", "true");
-          }
-        }, motionReduced.matches ? 50 : 400);
+        // 2) Luego hacer scroll exacto a la portada
+        requestAnimationFrame(() => {
+          const cover = document.getElementById("cover");
+          cover.scrollIntoView({ behavior: "instant", block: "start" });
+        });
       }, delay);
     }
 
@@ -945,7 +978,7 @@
     // WhatsApp
     document.getElementById("whatsapp-button").addEventListener("click", event => {
       if (/^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
-        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+        const url = "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER + "&text=" + encodeURIComponent(WHATSAPP_MESSAGE);
         window.open(url, "_blank", "noopener,noreferrer");
       } else {
         showNotice("El número de WhatsApp no es válido.", event.currentTarget);
