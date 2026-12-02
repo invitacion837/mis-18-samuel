@@ -4,18 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E1226">
-  <title>Mis 18 años · Samuel Tacuchi Serrano</title>
+  <title>Mis 18 años · Jorge Samuel Tacuchi Serrano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.gstatic.com/s/pinyonscript/v22/6xKpdSJbL9-e9LuUeDQIhNyD0Yx9uF6u.woff2" as="font" type="font/woff2" crossorigin>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
   <style>
+    /* ============================================================
+       VARIABLES GENERALES — EDITA AQUÍ Y SE CAMBIA TODO
+       ============================================================ */
     :root {
+      /* --- COLORES --- */
       --night: #0E1226;
       --blue: #171C3A;
       --gold: #CFAE62;
       --lightgold: #F0DC9F;
       --ivory: #F7F2E6;
+  /* --- TIPOGRAFÍAS GENERALES --- */
+      /* Títulos (script/cursiva) */
+      --font-title: "Pinyon Script", cursive;
+      /* Textos generales */
+      --font-body: "Montserrat", sans-serif;
+      /* Textos elegantes/serif */
+      --font-serif: "EB Garamond", serif;
+      /* Números (contadores) — usa una fuente con números normales */
+      --font-numbers: "Montserrat", sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -23,7 +37,7 @@
       margin: 0;
       background: var(--night);
       color: var(--ivory);
-      font-family: "Montserrat", sans-serif;
+      font-family: var(--font-body);
       font-weight: 300;
       overflow-x: hidden;
     }
@@ -31,7 +45,7 @@
       overflow: hidden;
       height: 100vh;
     }
-    button { font-family: "Montserrat", sans-serif; cursor: pointer; }
+    button { font-family: var(--font-body); cursor: pointer; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--lightgold); outline-offset: 5px; }
     button:active { transform: scale(0.97); }
 
@@ -60,9 +74,10 @@
       text-transform: uppercase;
       color: var(--lightgold);
       font-weight: 500;
+      font-family: var(--font-body);
     }
     .script {
-      font-family: "Pinyon Script", cursive;
+      font-family: var(--font-title);
       font-weight: 400;
       color: var(--lightgold);
       line-height: 1.05;
@@ -92,6 +107,7 @@
       stroke: currentColor;
       fill: none;
       stroke-width: 1;
+      animation: ornamentGlow 4s ease-in-out infinite;
     }
 
     .corner {
@@ -120,6 +136,7 @@
       transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
       background: transparent;
       color: var(--lightgold);
+      font-family: var(--font-body);
     }
     .button:hover {
       box-shadow: 0 8px 28px rgba(207, 174, 98, 0.18);
@@ -181,7 +198,7 @@
       background: radial-gradient(circle at 50% 47%, #242943 0%, var(--night) 65%);
     }
     .welcome-copy {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(25px, 5vw, 36px);
       line-height: 1.25;
       max-width: 400px;
@@ -193,6 +210,7 @@
       perspective: 900px;
       padding-top: 20px;
       cursor: pointer;
+      animation: envelopeFloat 5s ease-in-out infinite;
     }
     .envelope {
       position: relative;
@@ -258,18 +276,26 @@
       display: grid;
       place-items: center;
       color: var(--night);
-      font-family: "Pinyon Script", cursive;
+      font-family: var(--font-title);
       font-size: 38px;
+      line-height: 1;
       box-shadow: 0 4px 12px #0004;
       transition: opacity 0.4s, transform 0.4s;
+      /* Empieza invisible y aparece con la fuente correcta */
+      opacity: 0;
+    }
+    .seal.ready {
+      opacity: 1;
+      animation: sealPulse 2.4s ease-in-out infinite;
     }
     .envelope.open .flap {
       transform: rotateX(175deg);
       z-index: 0;
     }
     .envelope.open .seal {
-      opacity: 0;
+      opacity: 0 !important;
       transform: translateX(-50%) scale(0.6);
+      animation: none !important;
     }
     .envelope-label {
       position: absolute;
@@ -285,6 +311,7 @@
       pointer-events: none;
       transition: opacity 0.3s;
       white-space: nowrap;
+      font-family: var(--font-body);
     }
     .envelope.open .envelope-label { opacity: 0; }
     .tap-hint {
@@ -295,14 +322,12 @@
       color: rgba(240, 220, 159, 0.7);
       font-weight: 500;
       transition: opacity 0.4s;
+      font-family: var(--font-body);
     }
     .envelope-wrap.opened .tap-hint { opacity: 0; }
     @keyframes sealPulse {
       0%, 100% { box-shadow: 0 4px 12px #0004, 0 0 0 0 rgba(207, 174, 98, 0.4); }
       50% { box-shadow: 0 4px 12px #0004, 0 0 0 12px rgba(207, 174, 98, 0); }
-    }
-    .envelope:not(.open) .seal {
-      animation: sealPulse 2.4s ease-in-out infinite;
     }
 
     /* COVER */
@@ -340,10 +365,12 @@
       font-size: clamp(75px, 14vw, 142px);
       margin: 0;
       line-height: 0.82;
+      font-family: var(--font-title);
     }
     .surname {
       font-size: clamp(47px, 9vw, 88px);
       margin: 0 0 22px;
+      font-family: var(--font-title);
     }
     .age {
       font-size: 13px;
@@ -351,6 +378,7 @@
       margin: 0;
       color: var(--ivory);
       font-weight: 500;
+      font-family: var(--font-body);
     }
 
     .ivory-card {
@@ -365,14 +393,14 @@
       padding: clamp(30px, 8vw, 78px) clamp(22px, 7vw, 65px);
     }
     .message-text {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(29px, 5.5vw, 49px);
       line-height: 1.32;
       margin: 0;
     }
 
     .date-display {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(35px, 7vw, 70px);
       letter-spacing: 0.08em;
       color: var(--lightgold);
@@ -395,12 +423,13 @@
       border-radius: 2px;
     }
     .count-num {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-numbers);  /* ← CORREGIDO: números normales */
       font-size: clamp(32px, 7vw, 62px);
       font-weight: 600;
       line-height: 1;
       display: block;
       font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
     }
     .count-label {
       font-size: 9px;
@@ -408,11 +437,12 @@
       letter-spacing: 0.13em;
       display: block;
       margin-top: 9px;
+      font-family: var(--font-body);
     }
     #count-message {
       min-height: 25px;
       margin: 25px 0 0;
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: 24px;
       color: var(--lightgold);
     }
@@ -444,7 +474,7 @@
     }
     .detail-row p {
       margin: 0;
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(23px, 4vw, 29px);
       line-height: 1.18;
     }
@@ -452,7 +482,7 @@
     .details-action { text-align: center; margin-top: 24px; }
 
     .formal {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(51px, 11vw, 91px);
       font-weight: 400;
       color: var(--lightgold);
@@ -475,7 +505,7 @@
       stroke-linecap: round;
     }
     .body-copy {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(24px, 4.5vw, 33px);
       line-height: 1.35;
       max-width: 580px;
@@ -491,7 +521,7 @@
       margin-bottom: 10px;
     }
     .confirm-copy {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: clamp(24px, 4.5vw, 34px);
       line-height: 1.35;
       max-width: 540px;
@@ -564,20 +594,13 @@
       border: 1px solid var(--gold);
       padding: 40px 26px;
     }
-    .modal-inner h2 { font-size: 53px; color: #9a7839; }
+    .modal-inner h2 { font-size: 53px; color: #9a7839; font-family: var(--font-title); }
     .modal-inner p {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: 26px;
       line-height: 1.25;
     }
     .modal-close { margin-top: 12px; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     #welcome.hidden-section { display: none !important; }
 
@@ -588,20 +611,73 @@
       overflow: hidden;
       z-index: 0;
     }
-    .gold-dust span {
+    /* Partículas globales sutiles (pocas, elegantes) */
+    .gold-dust-global {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .gold-dust span,
+    .gold-dust-global span {
       position: absolute;
-      width: 3px;
-      height: 3px;
-      background: var(--gold);
+      bottom: -10px;
       border-radius: 50%;
-      opacity: 0.25;
-      animation: floatDust 12s linear infinite;
+      background: var(--gold);
+      opacity: 0;
+      animation: floatDust linear infinite;
+      will-change: transform, opacity;
     }
     @keyframes floatDust {
-      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
-      10% { opacity: 0.3; }
-      90% { opacity: 0.2; }
-      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+      0% {
+        transform: translateY(0) scale(0.75);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.32;
+      }
+      80% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateY(-112vh) scale(1);
+        opacity: 0;
+      }
+    }
+    @keyframes ornamentGlow {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; }
+    }
+    /* Entrada elegante y sutil */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Cursor de escritura */
+    .type-cursor::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--gold);
+      animation: blinkCursor 0.7s step-end infinite;
+      font-weight: 300;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .envelope-wrap.opened {
+      animation: none;
     }
 
     @media (max-width: 600px) {
@@ -625,7 +701,10 @@
         transition-duration: 0.01ms !important;
       }
       .reveal { opacity: 1; transform: none; }
-      .envelope:not(.open) .seal { animation: none; }
+      .seal, .seal.ready { opacity: 1; animation: none !important; }
+      .envelope-wrap { animation: none; }
+      .ornament svg { animation: none; }
+      .gold-dust-global, .gold-dust { display: none; }
     }
   </style>
 </head>
@@ -634,6 +713,9 @@
     <source src="corito.flac" type="audio/flac">
     <source src="corito.mp3" type="audio/mpeg">
   </audio>
+
+  <!-- Partículas doradas globales (se mantienen al navegar) -->
+  <div class="gold-dust-global" aria-hidden="true" id="dust-global"></div>
 
   <nav class="dots canva-menu" aria-label="Navegación de secciones">
     <a href="#welcome" id="dot-welcome" aria-label="Bienvenida" title="Bienvenida"></a>
@@ -650,7 +732,6 @@
     <section id="welcome" class="section canva-section" aria-labelledby="welcome-heading">
       <span class="corner tl"></span>
       <span class="corner br"></span>
-      <div class="gold-dust" aria-hidden="true" id="dust-welcome"></div>
       <div class="section-inner">
         <div class="eyebrow welcome-label canva-text">Una invitación especial</div>
 
@@ -660,7 +741,7 @@
             <div class="envelope-right"></div>
             <div class="envelope-bottom"></div>
             <div class="flap"></div>
-            <div class="seal">S</div>
+            <div class="seal" id="seal-initial">J</div>
             <div class="envelope-label">Abrir invitación</div>
           </div>
           <p class="tap-hint">Toca el sobre para abrir</p>
@@ -676,21 +757,21 @@
       <span class="corner tl"></span>
       <span class="corner br"></span>
       <div class="section-inner reveal">
-        <div class="eyebrow canva-text" style="margin-bottom:25px">14 de diciembre de 2026</div>
+        <div class="eyebrow canva-text" id="cover-date-text" style="margin-bottom:25px">—</div>
         <div class="portrait-frame">
           <img id="samuel-portrait" class="canva-image"
                src="https://images.pexels.com/photos/24286055/pexels-photo-24286055.jpeg"
-               alt="Retrato de Samuel Tacuchi Serrano"
+               alt="Retrato de Jorge Samuel Tacuchi Serrano"
                loading="lazy">
         </div>
-        <h1 id="cover-heading" class="script canva-text">Samuel</h1>
-        <p class="script surname canva-text">Tacuchi Serrano</p>
+        <h1 id="cover-heading" class="script canva-text" id="cover-first-name">Jorge Samuel</h1>
+        <p class="script surname canva-text" id="cover-surname">Tacuchi Serrano</p>
         <div class="ornament" aria-hidden="true">
           <svg viewBox="0 0 28 28">
             <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9ZM9 24c-2-2-4-2-6-1m16 1c2-2 4-2 6-1" />
           </svg>
         </div>
-        <p class="age canva-text">MIS 18 AÑOS</p>
+        <p class="age canva-text" id="cover-age-text">MIS 18 AÑOS</p>
       </div>
     </section>
 
@@ -703,7 +784,7 @@
                 <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
               </svg>
             </div>
-            <p class="message-text canva-text">
+            <p class="message-text canva-text" id="message-typewriter" data-full-text="Entre risas, sueños y esperanza florece una nueva etapa.|Cumplo 18 años y sería un honor que me acompañaras en este momento tan especial.">
               Entre risas, sueños y esperanza florece una nueva etapa.
               Cumplo 18 años y sería un honor que me acompañaras en este momento tan especial.
             </p>
@@ -728,7 +809,7 @@
             <path d="M14 3v22M3 14h22M6 6l16 16M22 6 6 22" />
           </svg>
         </div>
-        <p class="date-display canva-text">14 · 12 · 2026</p>
+        <p class="date-display canva-text" id="countdown-date-text">—</p>
         <div id="count-grid" class="count-grid" role="timer" aria-label="Tiempo restante para el evento">
           <div class="count-box canva-card">
             <span id="days" class="count-num">00</span>
@@ -759,11 +840,11 @@
           <div class="card-inset">
             <div class="detail-row">
               <i data-lucide="calendar-days" aria-hidden="true"></i>
-              <p class="canva-text">Lunes 14 de diciembre de 2026</p>
+              <p class="canva-text" id="detail-date-text">—</p>
             </div>
             <div class="detail-row">
               <i data-lucide="clock-3" aria-hidden="true"></i>
-              <p class="canva-text">[Hora del evento]</p>
+              <p class="canva-text" id="detail-time-text">[Hora del evento]</p>
             </div>
             <div class="detail-row">
               <i data-lucide="map-pin" aria-hidden="true"></i>
@@ -818,7 +899,7 @@
             <path d="M14 3v22M3 14h22M6 6l16 16M22 6 6 22" />
           </svg>
         </div>
-        <p class="confirm-copy canva-text">
+        <p class="confirm-copy canva-text" id="confirm-copy-text">
           Quiero compartir este momento contigo.
           Por favor, confirma antes del [fecha límite].
         </p>
@@ -863,13 +944,88 @@
   </div>
 
   <script>
-    // ====== CONFIGURACIÓN ======
+    // ============================================================
+    // CONFIGURACIÓN GLOBAL — EDITA SOLO ESTA SECCIÓN
+    // ============================================================
+    const CONFIG = {
+      // --- NOMBRE ---
+      nombre: "Jorge Samuel",
+      apellido: "",
+      inicial: "J",   // Letra del sello del sobre
+
+      // --- FECHA DEL EVENTO ---
+      dia: 26,
+      mes: 12,          // 1 = enero, 12 = diciembre
+      anio: 2026,
+      hora: "20:00",    // Formato 24h
+      edad: 18,
+
+      // --- TEXTOS DERIVADOS (no editar) ---
+      get fechaISO() {
+        return this.anio + "-" + String(this.mes).padStart(2,"0") + "-" + String(this.dia).padStart(2,"0");
+      },
+      get fechaTexto() {
+        const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+        const diasSemana = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+        const d = new Date(this.anio, this.mes - 1, this.dia);
+        return diasSemana[d.getDay()] + " " + this.dia + " de " + meses[this.mes - 1] + " de " + this.anio;
+      },
+      get fechaCorta() {
+        return String(this.dia).padStart(2,"0") + " · " + String(this.mes).padStart(2,"0") + " · " + this.anio;
+      },
+      get fechaCover() {
+        return this.dia + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][this.mes - 1] + " de " + this.anio;
+      },
+      get fechaCountdown() {
+        const target = new Date(this.fechaISO + "T" + this.hora + ":00");
+        return target.getTime();
+      }
+    };
+
     const GOOGLE_MAPS_URL = "";
     const WHATSAPP_NUMBER = "51915957312";
-    const WHATSAPP_MESSAGE = "\uD83C\uDF89 \u00A1Hola! Confirmo mi asistencia al quincea\u00F1ero \uD83D\uDE4C\uD83C\uDF82\n\u00A1List@ para celebrar a lo grande! \uD83D\uDC83\uD83D\uDD7A\uD83D\uDD25";
+    const WHATSAPP_MESSAGE = "🎉 ¡Hola! Confirmo mi asistencia al cumpleaños de " + CONFIG.nombre + " 🙌🎂\n¡List@ para celebrar a lo grande! 💃🕺🔥";
 
-    // ====== LÓGICA ======
-    // Forzar inicio limpio al cargar/refrescar
+    // ============================================================
+    // APLICAR CONFIGURACIÓN AL DOM
+    // ============================================================
+    document.title = "Mis " + CONFIG.edad + " años · " + CONFIG.nombre + " " + CONFIG.apellido;
+
+    // Sello del sobre
+    const sealInitial = document.getElementById("seal-initial");
+    if (sealInitial) sealInitial.textContent = CONFIG.inicial;
+
+    // Portada
+    const coverFirstName = document.getElementById("cover-first-name");
+    if (coverFirstName) coverFirstName.textContent = CONFIG.nombre;
+    const coverSurname = document.getElementById("cover-surname");
+    if (coverSurname) coverSurname.textContent = CONFIG.apellido;
+    const coverDateText = document.getElementById("cover-date-text");
+    if (coverDateText) coverDateText.textContent = CONFIG.fechaCover;
+    const coverAgeText = document.getElementById("cover-age-text");
+    if (coverAgeText) coverAgeText.textContent = "MIS " + CONFIG.edad + " AÑOS";
+
+    // Fecha en detalles
+    const detailDateText = document.getElementById("detail-date-text");
+    if (detailDateText) detailDateText.textContent = CONFIG.fechaTexto;
+    const detailTimeText = document.getElementById("detail-time-text");
+    if (detailTimeText) detailTimeText.textContent = CONFIG.hora + " hrs";
+
+    // Fecha en countdown
+    const countdownDateText = document.getElementById("countdown-date-text");
+    if (countdownDateText) countdownDateText.textContent = CONFIG.fechaCorta;
+
+    // Texto de confirmación (fecha límite: 7 días antes)
+    const confirmCopyText = document.getElementById("confirm-copy-text");
+    if (confirmCopyText) {
+      const limite = new Date(CONFIG.anio, CONFIG.mes - 1, CONFIG.dia - 7);
+      const limiteTexto = limite.getDate() + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][limite.getMonth()] + " de " + limite.getFullYear();
+      confirmCopyText.textContent = "Quiero compartir este momento contigo. Por favor, confirma antes del " + limiteTexto + ".";
+    }
+
+    // ============================================================
+    // LÓGICA
+    // ============================================================
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
@@ -917,7 +1073,6 @@
       if (invitationOpened) return;
       invitationOpened = true;
 
-      // Reproducir música al abrir la carta
       if (bgm) {
         bgm.volume = 0.6;
         const playPromise = bgm.play();
@@ -928,7 +1083,6 @@
         }
       }
 
-      // Mostrar navegación y habilitar el scroll
       document.body.classList.remove("envelope-stage");
       document.body.classList.remove("locked");
 
@@ -940,7 +1094,6 @@
       const delay = motionReduced.matches ? 0 : 780;
 
       window.setTimeout(() => {
-        // 1) Ocultar la bienvenida PRIMERO
         const welcome = document.getElementById("welcome");
         welcome.classList.add("hidden-section");
 
@@ -950,7 +1103,6 @@
           dotWelcome.setAttribute("aria-hidden", "true");
         }
 
-        // 2) Luego hacer scroll exacto a la portada
         requestAnimationFrame(() => {
           const cover = document.getElementById("cover");
           cover.scrollIntoView({ behavior: "instant", block: "start" });
@@ -994,9 +1146,8 @@
     });
 
     // Cuenta regresiva
-    const targetDate = new Date("2026-12-14T00:00:00-05:00").getTime();
     function updateCountdown() {
-      let difference = targetDate - Date.now();
+      let difference = CONFIG.fechaCountdown - Date.now();
       if (difference <= 0) {
         difference = 0;
         document.getElementById("count-message").textContent = "El gran día ha llegado";
@@ -1023,10 +1174,11 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
+          // Se queda visible al subir (más profesional)
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.13 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
     reveals.forEach(el => revealObserver.observe(el));
 
     const sectionObserver = new IntersectionObserver(entries => {
@@ -1047,19 +1199,96 @@
     }, { rootMargin: "-38% 0px -38% 0px" });
     sections.forEach(section => sectionObserver.observe(section));
 
-    // Partículas doradas
-    function createDust(container, count = 18) {
+    // Partículas doradas: pocas y sutiles (aspecto profesional)
+    function createDust(container, count) {
+      if (!container) return;
       for (let i = 0; i < count; i++) {
         const span = document.createElement("span");
-        span.style.left = Math.random() * 100 + "%";
-        span.style.animationDelay = Math.random() * 12 + "s";
-        span.style.animationDuration = (10 + Math.random() * 8) + "s";
-        span.style.width = span.style.height = (2 + Math.random() * 3) + "px";
+        span.style.left = (8 + Math.random() * 84) + "%";
+        span.style.animationDelay = (Math.random() * 16) + "s";
+        span.style.animationDuration = (14 + Math.random() * 12) + "s";
+        const size = 1.5 + Math.random() * 2.2;
+        span.style.width = span.style.height = size + "px";
         container.appendChild(span);
       }
     }
-    const dustEl = document.getElementById("dust-welcome");
-    if (dustEl && !motionReduced.matches) createDust(dustEl);
+    if (!motionReduced.matches) {
+      // Solo globales, sin duplicar en la carta
+      createDust(document.getElementById("dust-global"), 14);
+    }
+
+    // Escritura a velocidad intermedia
+    function initTypewriter() {
+      const el = document.getElementById("message-typewriter");
+      if (!el) return;
+
+      const raw = el.getAttribute("data-full-text") || el.textContent.trim();
+      const lines = raw.split("|").map(s => s.trim()).filter(Boolean);
+      const fullText = lines.join("\n");
+      el.setAttribute("aria-label", fullText.replace(/\n/g, " "));
+
+      if (motionReduced.matches) {
+        el.innerHTML = lines.join("<br>");
+        return;
+      }
+
+      el.textContent = "";
+      el.classList.add("type-cursor");
+      el.style.whiteSpace = "pre-line";
+      el.style.minHeight = "4.2em";
+
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        const speed = 48; // intermedio (ni muy rápido ni lento)
+
+        function typeNext() {
+          if (lineIndex >= lines.length) {
+            el.classList.remove("type-cursor");
+            return;
+          }
+          const currentLine = lines[lineIndex];
+          if (charIndex < currentLine.length) {
+            let built = "";
+            for (let l = 0; l < lineIndex; l++) {
+              built += lines[l] + "\n";
+            }
+            built += currentLine.slice(0, charIndex + 1);
+            el.textContent = built;
+            charIndex++;
+            setTimeout(typeNext, speed);
+          } else {
+            lineIndex++;
+            charIndex = 0;
+            setTimeout(typeNext, 380); // pausa natural entre frases
+          }
+        }
+        typeNext();
+      }, { threshold: 0.25 });
+
+      observer.observe(el.closest(".section") || el);
+    }
+    initTypewriter();
+
+    // Asegura que la inicial del sello aparezca solo cuando la fuente cursiva está lista
+    // (evita el flash de "J" con fuente del sistema)
+    (function prepareSeal() {
+      const seal = document.getElementById("seal-initial");
+      if (!seal) return;
+      const show = () => {
+        seal.classList.add("ready");
+      };
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('38px "Pinyon Script"').then(show).catch(show);
+        // Fallback por si la fuente tarda demasiado
+        setTimeout(show, 1200);
+      } else {
+        setTimeout(show, 400);
+      }
+    })();
 
     if (window.lucide) lucide.createIcons();
   </script>
