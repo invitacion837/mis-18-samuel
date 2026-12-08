@@ -680,6 +680,304 @@
       animation: none;
     }
 
+    /* --- Lista de deseos: pergamino del recuadro completo --- */
+    .wishlist-shell {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .wishlist-seal {
+      width: 100%;
+      border: 1px solid var(--gold);
+      background: var(--ivory);
+      color: var(--night);
+      box-shadow: 0 16px 40px #0003;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: box-shadow 0.3s, transform 0.25s;
+      position: relative;
+      z-index: 2;
+    }
+    .wishlist-seal:hover {
+      box-shadow: 0 18px 48px rgba(207, 174, 98, 0.18);
+      transform: translateY(-2px);
+    }
+    .wishlist-seal:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .wishlist-seal-icon,
+    .wishlist-seal svg.wishlist-seal-icon,
+    .wishlist-seal [data-lucide="gift"] {
+      width: 22px;
+      height: 22px;
+      stroke: #ac843e;
+      color: #ac843e;
+      stroke-width: 1.5;
+      fill: none;
+      flex: none;
+    }
+    .wishlist-seal-text {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 4.2vw, 28px);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--night);
+    }
+    .wishlist-seal-hint {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      margin: 4px 0 0;
+    }
+    .wishlist-seal .chevron {
+      width: 18px;
+      height: 18px;
+      stroke: #ac843e;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .wishlist-shell.open .wishlist-seal .chevron {
+      transform: rotate(180deg);
+    }
+    .wishlist-parchment {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .wishlist-shell.open .wishlist-parchment {
+      grid-template-rows: 1fr;
+    }
+    .wishlist-parchment-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .wishlist-card {
+      background:
+        linear-gradient(180deg, rgba(207,174,98,0.14), transparent 22px),
+        linear-gradient(0deg, rgba(207,174,98,0.1), transparent 18px),
+        var(--ivory);
+      border: 1px solid var(--gold);
+      border-top: none;
+      box-shadow: 0 20px 50px #0003;
+      padding: 8px;
+      transform-origin: top center;
+      transform: scaleY(0.94) translateY(-10px);
+      opacity: 0;
+      transition:
+        transform 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.45s ease;
+    }
+    .wishlist-shell.open .wishlist-card {
+      transform: scaleY(1) translateY(0);
+      opacity: 1;
+    }
+    .wishlist-card-inset {
+      border: 1px solid rgba(207, 174, 98, 0.55);
+      padding: 22px 18px 20px;
+    }
+    .wish-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .wish-item {
+      border: 1px solid rgba(207, 174, 98, 0.45);
+      background: rgba(255, 252, 245, 0.65);
+      padding: 14px 12px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .wish-item.center {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .wish-item svg,
+    .wish-item i {
+      width: 22px;
+      height: 22px;
+      stroke: #ac843e;
+      color: #ac843e;
+      stroke-width: 1.4;
+    }
+    .wish-item-title {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 3.5vw, 22px);
+      margin: 0;
+      color: var(--night);
+      line-height: 1.15;
+    }
+    .wish-item-size {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      margin: 0;
+    }
+    .wish-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(172,132,62,0.5), transparent);
+      margin: 6px 0 14px;
+    }
+    .wish-accounts {
+      text-align: left;
+    }
+    .wish-account-row {
+      padding: 10px 4px;
+      border-top: 1px solid rgba(207, 174, 98, 0.28);
+    }
+    .wish-account-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .wish-account-label {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      margin: 0 0 3px;
+    }
+    .wish-account-value {
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 3.4vw, 21px);
+      color: var(--night);
+      margin: 0;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+    .wish-account-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: #5c4a2a;
+      margin: 2px 0 0;
+      opacity: 0.9;
+    }
+    .wish-value-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wish-value-row .wish-account-value {
+      flex: 1;
+      min-width: 0;
+    }
+    .copy-btn {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(172, 132, 62, 0.55);
+      background: rgba(255, 252, 245, 0.9);
+      color: #ac843e;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .copy-btn:hover {
+      background: rgba(207, 174, 98, 0.18);
+      border-color: var(--gold);
+    }
+    .copy-btn:active {
+      transform: scale(0.94);
+    }
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .copy-btn.copied {
+      background: #ac843e;
+      border-color: #ac843e;
+      color: #fff;
+    }
+    .copy-toast {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      background: var(--night);
+      color: var(--lightgold);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 3;
+    }
+    .copy-btn.copied .copy-toast {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .wish-close-hint {
+      margin: 14px 0 0;
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9a7839;
+      text-align: center;
+      opacity: 0.8;
+    }
+    @media (max-width: 420px) {
+      .wish-grid { gap: 8px; }
+      .wish-item { padding: 12px 8px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wishlist-parchment,
+      .wishlist-card,
+      .wishlist-seal .chevron {
+        transition: none !important;
+      }
+      .wishlist-card {
+        transform: none;
+        opacity: 1;
+      }
+      .wishlist-parchment {
+        grid-template-rows: 0fr;
+      }
+      .wishlist-shell.open .wishlist-parchment {
+        grid-template-rows: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
       .section { padding: 85px 28px 75px; }
       .dots { right: 5px; gap: 10px; }
@@ -717,18 +1015,6 @@
 
   <!-- Partículas doradas globales (se mantienen al navegar) -->
   <div class="gold-dust-global" aria-hidden="true" id="dust-global"></div>
-
-  <nav class="dots canva-menu" aria-label="Navegación de secciones">
-    <a href="#welcome" id="dot-welcome" aria-label="Bienvenida" title="Bienvenida"></a>
-    <a href="#cover" aria-label="Portada" title="Portada"></a>
-    <a href="#message" aria-label="Mensaje" title="Mensaje"></a>
-    <a href="#countdown" aria-label="Cuenta regresiva" title="Cuenta regresiva"></a>
-    <a href="#details" aria-label="Fecha y lugar" title="Fecha y lugar"></a>
-    <a href="#dresscode" aria-label="Código de vestimenta" title="Código de vestimenta"></a>
-    <a href="#gifts" aria-label="Referencias de talla" title="Referencias de talla"></a>
-    <a href="#confirmation" aria-label="Confirmación" title="Confirmación"></a>
-    <a href="#closing" aria-label="Cierre" title="Cierre"></a>
-  </nav>
 
   <main>
     <section id="welcome" class="section canva-section" aria-labelledby="welcome-heading">
@@ -786,9 +1072,9 @@
                 <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
               </svg>
             </div>
-            <p class="message-text canva-text" id="message-typewriter" data-full-text="Con el corazón agradecido con Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
+            <p class="message-text canva-text" id="message-typewriter" data-full-text="Con el corazón agradecido con Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
 ​Acompáñame a celebrar mis 18.">
-              Con el corazón agradecido con Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
+              Con el corazón agradecido con Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
 ​Acompáñame a celebrar mis 18.
             </p>
             <div class="ornament" aria-hidden="true">
@@ -889,56 +1175,7 @@
       </div>
     </section>
 
-    <section id="gifts" class="section canva-section" aria-labelledby="gifts-heading">
-      <span class="corner tl"></span>
-      <span class="corner br"></span>
-      <div class="section-inner reveal">
-        <div class="eyebrow canva-text">Un detalle práctico</div>
-        <h2 id="gifts-heading" class="script canva-text">Referencias de talla</h2>
-        <div class="ornament" aria-hidden="true">
-          <svg viewBox="0 0 28 28">
-            <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
-          </svg>
-        </div>
-        <p class="body-copy canva-text" style="margin-bottom: 28px;">
-          Tu presencia es el mejor regalo.<br>
-          Por si deseas complementar con un obsequio, estas son algunas tallas de referencia.<br>
-          Si prefieres, también puedes abonar por Yape.
-        </p>
-        <div class="ivory-card details-card" style="max-width: 480px; margin: 0 auto;">
-          <div class="card-inset" style="padding: 28px 32px;">
-            <div class="detail-row">
-              <i data-lucide="shirt" aria-hidden="true"></i>
-              <div>
-                <p class="canva-text">Polos o camisas</p>
-                <p class="canva-text" style="opacity: 0.75; font-size: 0.9em;">Talla M</p>
-              </div>
-            </div>
-            <div class="detail-row">
-              <i data-lucide="ruler" aria-hidden="true"></i>
-              <div>
-                <p class="canva-text">Pantalones</p>
-                <p class="canva-text" style="opacity: 0.75; font-size: 0.9em;">Talla 30</p>
-              </div>
-            </div>
-            <div class="detail-row">
-              <i data-lucide="footprints" aria-hidden="true"></i>
-              <div>
-                <p class="canva-text">Zapatos</p>
-                <p class="canva-text" style="opacity: 0.75; font-size: 0.9em;">Talla 40</p>
-              </div>
-            </div>
-            <div class="detail-row">
-              <i data-lucide="smartphone" aria-hidden="true"></i>
-              <div>
-                <p class="canva-text">Yape</p>
-                <p class="canva-text" style="opacity: 0.75; font-size: 0.9em;">924 775 958</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+ 
 
     <section id="confirmation" class="section canva-section" aria-labelledby="confirmation-heading">
       <div class="section-inner reveal">
@@ -959,6 +1196,100 @@
         <button id="whatsapp-button" class="button gold canva-button" type="button">
           <i data-lucide="message-circle" aria-hidden="true"></i> Confirmar por WhatsApp
         </button>
+      </div>
+    </section>
+	  <section id="gifts" class="section canva-section" aria-labelledby="gifts-heading">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+      <div class="section-inner reveal">
+        <div class="eyebrow canva-text">Un detalle práctico</div>
+        <h2 id="gifts-heading" class="script canva-text">Lista de Deseos</h2>
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 25V7M14 17C6 16 5 12 6 8c5 0 8 4 8 9ZM14 13c8-1 9-5 8-9-5 0-8 4-8 9Z" />
+          </svg>
+        </div>
+        <p class="body-copy canva-text" style="margin-bottom: 28px;">
+          Estoy iniciando una nueva etapa. Si deseas acompañarme con un detalle, será de gran ayuda para mis estudios y mis proyectos.
+        </p>
+
+        <div class="wishlist-shell" id="wishlist-shell">
+          <button type="button" class="wishlist-seal" id="wishlist-seal" aria-expanded="false" aria-controls="wishlist-parchment">
+            <i data-lucide="gift" class="wishlist-seal-icon" aria-hidden="true"></i>
+            <div>
+              <p class="wishlist-seal-text">Lista de deseos</p>
+              <p class="wishlist-seal-hint">Toca para abrir</p>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="wishlist-parchment" id="wishlist-parchment">
+            <div class="wishlist-parchment-inner">
+              <div class="wishlist-card">
+                <div class="wishlist-card-inset">
+                  <div class="wish-grid">
+                    <div class="wish-item">
+                      <i data-lucide="shirt" aria-hidden="true"></i>
+                      <p class="wish-item-title">Polos o camisas</p>
+                      <p class="wish-item-size">Talla M</p>
+                    </div>
+                    <div class="wish-item">
+                      <i data-lucide="ruler" aria-hidden="true"></i>
+                      <p class="wish-item-title">Pantalones</p>
+                      <p class="wish-item-size">Talla 30</p>
+                    </div>
+                    <div class="wish-item center">
+                      <i data-lucide="footprints" aria-hidden="true"></i>
+                      <p class="wish-item-title">Zapatos</p>
+                      <p class="wish-item-size">Talla 40</p>
+                    </div>
+                  </div>
+
+                  <div class="wish-divider" aria-hidden="true"></div>
+
+                  <div class="wish-accounts">
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Yape</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">972 017 261</p>
+                        <button type="button" class="copy-btn" data-copy="972017261" aria-label="Copiar número de Yape">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <span class="copy-toast">Copiado</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Cuenta BCP Soles</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">55599787480071</p>
+                        <button type="button" class="copy-btn" data-copy="55599787480071" aria-label="Copiar cuenta BCP">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <span class="copy-toast">Copiado</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Cuenta interbancaria (CCI)</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">00255519978748007113</p>
+                        <button type="button" class="copy-btn" data-copy="00255519978748007113" aria-label="Copiar CCI">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <span class="copy-toast">Copiado</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">A nombre de</p>
+                      <p class="wish-account-value">Jorge Tacuchi</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1153,12 +1484,6 @@
         const welcome = document.getElementById("welcome");
         welcome.classList.add("hidden-section");
 
-        const dotWelcome = document.getElementById("dot-welcome");
-        if (dotWelcome) {
-          dotWelcome.hidden = true;
-          dotWelcome.setAttribute("aria-hidden", "true");
-        }
-
         requestAnimationFrame(() => {
           const cover = document.getElementById("cover");
           cover.scrollIntoView({ behavior: "instant", block: "start" });
@@ -1223,7 +1548,6 @@
     // Observadores
     const reveals = document.querySelectorAll(".reveal");
     const sections = document.querySelectorAll("main > section");
-    const dots = document.querySelectorAll(".dots a");
     const backTop = document.getElementById("back-top");
 
     const revealObserver = new IntersectionObserver(entries => {
@@ -1240,13 +1564,6 @@
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          dots.forEach(dot => {
-            if (dot.hidden) return;
-            const active = dot.getAttribute("href") === "#" + entry.target.id;
-            dot.classList.toggle("active", active);
-            if (active) dot.setAttribute("aria-current", "location");
-            else dot.removeAttribute("aria-current");
-          });
           const isFirstVisible = entry.target.id === "welcome" ||
             (entry.target.id === "cover" && document.getElementById("welcome").classList.contains("hidden-section"));
           backTop.classList.toggle("visible", !isFirstVisible);
@@ -1344,6 +1661,67 @@
       } else {
         setTimeout(show, 400);
       }
+    })();
+
+    // Pergamino: recuadro completo de Lista de deseos
+    (function initWishlistParchment() {
+      const shell = document.getElementById("wishlist-shell");
+      const seal = document.getElementById("wishlist-seal");
+      if (!shell || !seal) return;
+
+      function toggleWishlist() {
+        const isOpen = shell.classList.toggle("open");
+        seal.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        const hint = seal.querySelector(".wishlist-seal-hint");
+        if (hint) hint.textContent = isOpen ? "Toca para cerrar" : "Toca para abrir";
+      }
+
+      seal.addEventListener("click", toggleWishlist);
+    })();
+
+    // Botones copiar (Yape / BCP / CCI)
+    (function initCopyButtons() {
+      const buttons = document.querySelectorAll(".copy-btn[data-copy]");
+      if (!buttons.length) return;
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        // Fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const value = btn.getAttribute("data-copy") || "";
+          const ok = await copyText(value);
+          if (!ok) return;
+
+          btn.classList.add("copied");
+          const toast = btn.querySelector(".copy-toast");
+          if (toast) toast.textContent = "Copiado";
+
+          window.clearTimeout(btn._copyTimer);
+          btn._copyTimer = window.setTimeout(() => {
+            btn.classList.remove("copied");
+          }, 1600);
+        });
+      });
     })();
 
     if (window.lucide) lucide.createIcons();
