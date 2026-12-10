@@ -75,7 +75,6 @@
       color: var(--lightgold);
       font-weight: 500;
       font-family: var(--font-body);
-      margin-bottom: 14px;
     }
     .script {
       font-family: var(--font-title);
@@ -84,7 +83,7 @@
       line-height: 1.05;
     }
     h1, h2, p { margin-top: 0; }
-    h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; margin-top: 6px; }
+    h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; }
 
     .ornament {
       display: flex;
@@ -395,8 +394,8 @@
     }
     .message-text {
       font-family: var(--font-serif);
-      font-size: clamp(20px, 4.2vw, 36px);
-      line-height: 1.38;
+      font-size: clamp(29px, 5.5vw, 49px);
+      line-height: 1.32;
       margin: 0;
     }
 
@@ -786,126 +785,102 @@
     }
     .wishlist-card-inset {
       border: 1px solid rgba(207, 174, 98, 0.55);
-      padding: 26px 20px 24px;
-      background: #fffef9;
+      padding: 22px 18px 20px;
     }
-    .yape-header, .account-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
+    .wish-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .yape-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #9b2d9e, #6b1f8a);
+    .wish-item {
+      border: 1px solid rgba(207, 174, 98, 0.45);
+      background: rgba(255, 252, 245, 0.65);
+      padding: 14px 12px 12px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(107, 31, 138, 0.35);
-      flex: none;
-      line-height: 1;
+      gap: 6px;
     }
-    .yape-logo-s {
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 600;
+    .wish-item.center {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      margin: 0 auto;
+      width: 100%;
     }
-    .yape-logo-text {
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 1px;
+    .wish-item svg,
+    .wish-item i {
+      width: 22px;
+      height: 22px;
+      stroke: #ac843e;
+      color: #ac843e;
+      stroke-width: 1.4;
     }
-    .account-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #c9a84c, #9a7839);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 3px 10px rgba(154, 120, 57, 0.3);
-      flex: none;
-    }
-    .yape-info, .account-info { text-align: left; }
-    .yape-number-row, .account-number-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .yape-number, .account-number {
+    .wish-item-title {
       font-family: var(--font-serif);
-      font-size: clamp(22px, 5vw, 30px);
-      color: #9a7839;
+      font-size: clamp(18px, 3.5vw, 22px);
       margin: 0;
-      font-weight: 500;
-      line-height: 1.1;
-    }
-    .yape-name, .account-name {
-      font-family: var(--font-serif);
-      font-size: clamp(16px, 3.6vw, 20px);
-      color: #9a7839;
-      margin: 3px 0 0;
-    }
-    .wish-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 16px 0 18px;
-      color: #c9a84c;
-    }
-    .wish-ornament span {
-      display: block;
-      height: 1px;
-      width: 48px;
-      background: linear-gradient(90deg, transparent, #c9a84c);
-    }
-    .wish-ornament span:last-child {
-      background: linear-gradient(90deg, #c9a84c, transparent);
-    }
-    .wish-ornament svg {
-      width: 28px;
-      height: 14px;
-      opacity: 0.85;
-    }
-    .wish-list {
-      list-style: none;
-      margin: 0 auto 8px;
-      padding: 0;
-      text-align: left;
-      max-width: 340px;
-    }
-    .wish-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 0;
-      font-family: var(--font-serif);
-      font-size: clamp(17px, 3.8vw, 22px);
       color: var(--night);
+      line-height: 1.15;
+    }
+    .wish-item-size {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      margin: 0;
+    }
+    .wish-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(172,132,62,0.5), transparent);
+      margin: 6px 0 14px;
+    }
+    .wish-accounts {
+      text-align: left;
+    }
+    .wish-account-row {
+      padding: 10px 4px;
+      border-top: 1px solid rgba(207, 174, 98, 0.28);
+    }
+    .wish-account-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .wish-account-label {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9a7839;
+      font-weight: 600;
+      margin: 0 0 3px;
+    }
+    .wish-account-value {
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 3.4vw, 21px);
+      color: var(--night);
+      margin: 0;
+      word-break: break-word;
       line-height: 1.25;
     }
-    .wish-list li + li {
-      border-top: 1px solid rgba(207, 174, 98, 0.22);
+    .wish-account-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: #5c4a2a;
+      margin: 2px 0 0;
+      opacity: 0.9;
     }
-    .wish-bullet {
-      color: #9a7839;
-      font-size: 1.15em;
-      flex: none;
+    .wish-value-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .wish-text { flex: 1; }
-    .wish-emojis {
-      font-size: 0.95em;
-      letter-spacing: 0.06em;
-      flex: none;
+    .wish-value-row .wish-account-value {
+      flex: 1;
+      min-width: 0;
     }
     .copy-btn {
       flex: none;
@@ -982,11 +957,8 @@
       opacity: 0.8;
     }
     @media (max-width: 420px) {
-      .yape-header, .account-header { gap: 12px; }
-      .yape-logo, .account-logo { width: 50px; height: 50px; }
-      .yape-logo-text { font-size: 13px; }
-      .account-logo { font-size: 22px; }
-      .wish-list li { font-size: 16px; padding: 8px 0; }
+      .wish-grid { gap: 8px; }
+      .wish-item { padding: 12px 8px 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .wishlist-parchment,
@@ -1102,9 +1074,9 @@
             </div>
 
             <p class="message-text canva-text" id="message-typewriter" data-full-text="Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
-​Acompáñame a celebrar mis 18 años.">
+​Acompáñame a celebrar mis 18.">
               Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
-​Acompáñame a celebrar mis 18 años.
+​Acompáñame a celebrar mis 18.
             </p>
             <div class="ornament" aria-hidden="true">
               <svg viewBox="0 0 28 28">
@@ -1258,69 +1230,62 @@
             <div class="wishlist-parchment-inner">
               <div class="wishlist-card">
                 <div class="wishlist-card-inset">
-                  <!-- Yape -->
-                  <div class="yape-header">
-                    <div class="yape-logo" aria-hidden="true">
-                      <span class="yape-logo-s">S/</span>
-                      <span class="yape-logo-text">yape</span>
+                  <div class="wish-grid">
+                    <div class="wish-item">
+                      <i data-lucide="shirt" aria-hidden="true"></i>
+                      <p class="wish-item-title">Polos o camisas</p>
+                      <p class="wish-item-size">Talla M</p>
                     </div>
-                    <div class="yape-info">
-                      <div class="yape-number-row">
-                        <p class="yape-number">972 017 261</p>
+                    <div class="wish-item">
+                      <i data-lucide="ruler" aria-hidden="true"></i>
+                      <p class="wish-item-title">Pantalones</p>
+                      <p class="wish-item-size">Talla 30</p>
+                    </div>
+                    <div class="wish-item center">
+                      <i data-lucide="footprints" aria-hidden="true"></i>
+                      <p class="wish-item-title">Zapatos</p>
+                      <p class="wish-item-size">Talla 40</p>
+                    </div>
+                  </div>
+
+                  <div class="wish-divider" aria-hidden="true"></div>
+
+                  <div class="wish-accounts">
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Yape</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">972 017 261</p>
                         <button type="button" class="copy-btn" data-copy="972017261" aria-label="Copiar número de Yape">
                           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                           <span class="copy-toast">Copiado</span>
                         </button>
                       </div>
-                      <p class="yape-name">Jorge Tacuchi</p>
                     </div>
-                  </div>
-
-                  <div class="wish-ornament" aria-hidden="true">
-                    <span></span>
-                    <svg viewBox="0 0 24 12"><path d="M12 1c-2 3-4 5-6 5s-4-2-6-5c2 3 4 5 6 5s4-2 6-5zm0 10c-2-3-4-5-6-5s-4 2-6 5c2-3 4-5 6-5s4 2 6 5z" fill="currentColor"/></svg>
-                    <span></span>
-                  </div>
-
-                  <!-- Cuenta BCP (mismo diseño que Yape) -->
-                  <div class="account-header">
-                    <div class="account-logo" aria-hidden="true">💳</div>
-                    <div class="account-info">
-                      <div class="account-number-row">
-                        <p class="account-number">55599787480071</p>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Cuenta BCP Soles</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">55599787480071</p>
                         <button type="button" class="copy-btn" data-copy="55599787480071" aria-label="Copiar cuenta BCP">
                           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                           <span class="copy-toast">Copiado</span>
                         </button>
                       </div>
-                      <p class="account-name">Jorge Tacuchi · BCP</p>
+                    </div>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">Cuenta interbancaria (CCI)</p>
+                      <div class="wish-value-row">
+                        <p class="wish-account-value">00255519978748007113</p>
+                        <button type="button" class="copy-btn" data-copy="00255519978748007113" aria-label="Copiar CCI">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <span class="copy-toast">Copiado</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="wish-account-row">
+                      <p class="wish-account-label">A nombre de</p>
+                      <p class="wish-account-value">Jorge Tacuchi</p>
                     </div>
                   </div>
-
-                  <div class="wish-ornament" aria-hidden="true">
-                    <span></span>
-                    <svg viewBox="0 0 24 12"><path d="M12 1c-2 3-4 5-6 5s-4-2-6-5c2 3 4 5 6 5s4-2 6-5zm0 10c-2-3-4-5-6-5s-4 2-6 5c2-3 4-5 6-5s4 2 6 5z" fill="currentColor"/></svg>
-                    <span></span>
-                  </div>
-
-                  <!-- Lista de tallas -->
-                  <ul class="wish-list">
-                    <li>
-                      <span class="wish-bullet">•</span>
-                      <span class="wish-text">Polos o camisas (Talla M)</span>
-                      <span class="wish-emojis" aria-hidden="true">👕</span>
-                    </li>
-                    <li>
-                      <span class="wish-bullet">•</span>
-                      <span class="wish-text">Pantalones (Talla 30)</span>
-                      <span class="wish-emojis" aria-hidden="true">👖</span>
-                    </li>
-                    <li>
-                      <span class="wish-bullet">•</span>
-                      <span class="wish-text">Zapatos (Talla 40)</span>
-                      <span class="wish-emojis" aria-hidden="true">👟</span>
-                    </li>
-                  </ul>
                 </div>
               </div>
             </div>
@@ -1377,7 +1342,7 @@
       dia: 26,
       mes: 12,          // 1 = enero, 12 = diciembre
       anio: 2026,
-      hora: "19:00",    // Formato 24h
+      hora: "20:00",    // Formato 24h
       edad: 18,
 
       // --- TEXTOS DERIVADOS (no editar) ---
@@ -1438,12 +1403,10 @@
     const countdownDateText = document.getElementById("countdown-date-text");
     if (countdownDateText) countdownDateText.textContent = CONFIG.fechaCorta;
 
-    // Texto de confirmación (fecha límite: 7 días antes)
+    // Texto de confirmación (fecha límite: 20 de diciembre)
     const confirmCopyText = document.getElementById("confirm-copy-text");
     if (confirmCopyText) {
-      const limite = new Date(CONFIG.anio, CONFIG.mes - 1, CONFIG.dia - 7);
-      const limiteTexto = limite.getDate() + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][limite.getMonth()] + " de " + limite.getFullYear();
-      confirmCopyText.textContent = "Quiero compartir este momento contigo. Por favor, confirma antes del " + limiteTexto + ".";
+      confirmCopyText.textContent = "Quiero compartir este momento contigo. Por favor, confirma antes del 20 de diciembre de " + CONFIG.anio + ".";
     }
 
     // ============================================================
