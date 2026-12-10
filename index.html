@@ -75,7 +75,6 @@
       color: var(--lightgold);
       font-weight: 500;
       font-family: var(--font-body);
-      margin-bottom: 14px;
     }
     .script {
       font-family: var(--font-title);
@@ -84,7 +83,7 @@
       line-height: 1.05;
     }
     h1, h2, p { margin-top: 0; }
-    h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; margin-top: 6px; }
+    h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; }
 
     .ornament {
       display: flex;
@@ -824,10 +823,7 @@
       box-shadow: 0 3px 10px rgba(154, 120, 57, 0.3);
       flex: none;
     }
-    .yape-info, .account-info {
-      text-align: left;
-      min-width: 0;
-    }
+    .yape-info, .account-info { text-align: left; min-width: 0; }
     .yape-number-row, .account-number-row {
       display: flex;
       align-items: center;
@@ -840,7 +836,6 @@
       margin: 0;
       font-weight: 500;
       line-height: 1.1;
-      letter-spacing: 0.02em;
     }
     .account-number {
       font-family: var(--font-serif);
@@ -849,7 +844,6 @@
       margin: 0;
       font-weight: 500;
       line-height: 1.15;
-      letter-spacing: 0.01em;
       word-break: break-all;
     }
     .yape-name, .account-name {
@@ -900,17 +894,9 @@
     .wish-list li + li {
       border-top: 1px solid rgba(207, 174, 98, 0.22);
     }
-    .wish-bullet {
-      color: #9a7839;
-      font-size: 1.15em;
-      flex: none;
-    }
+    .wish-bullet { color: #9a7839; font-size: 1.15em; flex: none; }
     .wish-text { flex: 1; }
-    .wish-emojis {
-      font-size: 0.95em;
-      letter-spacing: 0.06em;
-      flex: none;
-    }
+    .wish-emojis { font-size: 0.95em; letter-spacing: 0.06em; flex: none; }
     .copy-btn {
       flex: none;
       width: 34px;
@@ -1105,9 +1091,9 @@
               </svg>
             </div>
 
-            <p class="message-text canva-text" id="message-typewriter" data-full-text="Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
+            <p class="message-text canva-text" id="message-typewriter" data-full-text="Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa de mi vida llena de aprendizajes y abro otra llena de sueños.
 ​Acompáñame a celebrar mis 18 años.">
-              Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa llena de aprendizajes y abro otra llena de sueños.
+              Con el corazón agradecido a Dios porque me guardó hasta hoy, por su fidelidad y por las bendiciones que preparó para mí, junto al amor y apoyo de mis padres Jorge y Vicentina, cierro una etapa de mi vida llena de aprendizajes y abro otra llena de sueños.
 ​Acompáñame a celebrar mis 18 años.
             </p>
             <div class="ornament" aria-hidden="true">
@@ -1215,7 +1201,7 @@
         <svg class="crown" viewBox="0 0 52 52" aria-hidden="true">
           <path d="M6 16 15 25 26 10 37 25 46 16 42 39H10L6 16ZM10 43h32M6 16a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm20-6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm20 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
         </svg>
-        <div class="eyebrow canva-text">Tu presencia es un regalo</div>
+        <div class="eyebrow canva-text">Queremos que seas parte de este día tan especial</div>
         <h2 id="confirmation-heading" class="script canva-text">Confirma tu asistencia</h2>
         <div class="ornament" aria-hidden="true">
           <svg viewBox="0 0 28 28">
@@ -1223,8 +1209,7 @@
           </svg>
         </div>
         <p class="confirm-copy canva-text" id="confirm-copy-text">
-          Quiero compartir este momento contigo.
-          Por favor, confirma antes del [fecha límite].
+          Por favor, confírmanos tu asistencia antes del 20 de diciembre de 2026.
         </p>
         <button id="whatsapp-button" class="button gold canva-button" type="button">
           <i data-lucide="message-circle" aria-hidden="true"></i> Confirmar por WhatsApp
@@ -1262,7 +1247,6 @@
             <div class="wishlist-parchment-inner">
               <div class="wishlist-card">
                 <div class="wishlist-card-inset">
-                  <!-- Yape -->
                   <div class="yape-header">
                     <div class="yape-logo" aria-hidden="true">
                       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-R7qYmqIe3E0wduBHUW_-0jzvMuye-jM-fRUhHe0vxQ&s=10" alt="Yape">
@@ -1285,7 +1269,6 @@
                     <span></span>
                   </div>
 
-                  <!-- Cuenta BCP (mismo diseño) -->
                   <div class="account-header">
                     <div class="account-logo" aria-hidden="true">💳</div>
                     <div class="account-info">
@@ -1306,7 +1289,6 @@
                     <span></span>
                   </div>
 
-                  <!-- Lista de tallas -->
                   <ul class="wish-list">
                     <li>
                       <span class="wish-bullet">•</span>
@@ -1444,7 +1426,7 @@
     // Texto de confirmación (fecha límite: 20 de diciembre)
     const confirmCopyText = document.getElementById("confirm-copy-text");
     if (confirmCopyText) {
-      confirmCopyText.textContent = "Quiero compartir este momento contigo. Por favor, confirma antes del 20 de diciembre de " + CONFIG.anio + ".";
+      confirmCopyText.textContent = "Por favor, confírmanos tu asistencia antes del 20 de diciembre de " + CONFIG.anio + ".";
     }
 
     // ============================================================
