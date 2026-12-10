@@ -83,6 +83,18 @@
       line-height: 1.05;
     }
     h1, h2, p { margin-top: 0; }
+    /* Más separación entre el texto pequeño superior y el título de cada sección */
+    .eyebrow + h1, .eyebrow + h2 { margin-top: 18px; }
+    .section .eyebrow { margin-bottom: 14px; }
+    /* Dirección del local, más pequeña para que quepa */
+    .detail-row p.venue-name { font-size: clamp(20px, 3.6vw, 25px); }
+    .detail-row p.venue-address {
+      font-size: clamp(13px, 2.9vw, 16px);
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      margin-top: 8px;
+      opacity: 0.85;
+    }
     h2 { font-size: clamp(55px, 10vw, 93px); margin-bottom: 19px; }
 
     .ornament {
@@ -1157,7 +1169,8 @@
             <div class="detail-row">
               <i data-lucide="map-pin" aria-hidden="true"></i>
               <div>
-                <p class="canva-text">RECREO CAMPESTRE "EL ANGEL"</p>
+                <p class="canva-text venue-name">Local de Eventos Roxana</p>
+                <p class="canva-text venue-address">Av. Los Álamos Mz. I Lt. 3<br>Puente Piedra – Paradero La Alborada</p>
               </div>
             </div>
             <div class="details-action">
